@@ -24,53 +24,100 @@ dialog, calls `GET /api/v1/search`, parses the JSON, and hands each result to
 Download Station. Downloads go through Prowlarr's own download proxy (or a magnet
 link when the indexer provides one).
 
-## Requirements
+## What you need before you start
 
-- A running **Prowlarr** instance reachable from your Synology over the LAN.
-- Synology **Download Station** with **BT Search** enabled.
-- At least one indexer configured in Prowlarr.
+- A Synology NAS with **Download Station** installed.
+- A running **Prowlarr** with at least one indexer added, reachable from your NAS
+  (for example `http://192.168.1.10:9696`).
+- Two things written down (steps below show where to get them):
+  1. Your **Prowlarr address** (the URL you open Prowlarr with).
+  2. Your **Prowlarr API key**.
 
-## Install
+## Setup guide (step by step)
 
-1. Download `prowl-station.dlm` from this repository (or build it, see below).
-2. In Download Station, open **Settings -> BT Search -> Search Engines**.
-3. Click **Add**, choose `prowl-station.dlm`, and confirm.
-4. Select **Prowl Station** in the list, then set its account (next section).
+### Step 1 - Get your Prowlarr address
 
-## Configure
+Open Prowlarr in your browser. Copy the address bar up to the port number, with no
+extra path. It looks like this:
 
-Prowl Station reads its settings from the Download Station account dialog for the
-engine. Select **Prowl Station**, open its account settings, and enter:
+```
+http://192.168.1.10:9696
+```
 
-| Field | Value |
-|-------|-------|
-| **Username** | Your Prowlarr base URL, e.g. `http://192.168.1.10:9696` |
-| **Password** | Your Prowlarr API key |
+Use `http` (not `https`) unless you set up HTTPS yourself. Do not add a `/` at the
+end.
 
-Find the API key in **Prowlarr -> Settings -> General -> API Key**.
+### Step 2 - Get your Prowlarr API key
 
-Click **Test Connection**. A pass means the URL and key reached Prowlarr and it
-returned a valid indexer list.
+1. In Prowlarr, click **Settings** in the left menu.
+2. Click **General**.
+3. Find the **API Key** box and copy the long code (about 32 characters).
 
-### Optional: limit to specific indexers
+Keep it handy. You will paste it in Step 5.
 
-By default Prowl Station searches every enabled indexer. To restrict it, append a
-pipe and a comma-separated list of Prowlarr indexer IDs to the **Username**:
+### Step 3 - Download the plugin file
+
+Go to the [**Releases**](https://github.com/marinfrankovic/prowlarr-download-station/releases)
+page of this project and download **`prowl-station.dlm`**.
+
+Do not open or edit this file. It is a packaged plugin, and it looks like gibberish
+in a text editor. That is normal. Just save it somewhere you can find it, like your
+Downloads folder.
+
+### Step 4 - Add the plugin to Download Station
+
+1. Open **Download Station** on your Synology (through DSM in your browser).
+2. Click the **gear icon** (Settings) at the top.
+3. Go to **BT Search**.
+4. Under **Search Engines**, click **Add**.
+5. Browse to the `prowl-station.dlm` file you downloaded and confirm.
+
+**Prowl Station** now appears in the search engine list. Make sure its checkbox is
+ticked (enabled).
+
+### Step 5 - Enter your Prowlarr address and key
+
+1. In the same **Search Engines** list, click **Prowl Station** to select it.
+2. Click **Edit** (or the account/login option that appears for it).
+3. A small window asks for a **Username** and **Password**. Enter:
+
+| Field | What to type |
+|-------|--------------|
+| **Username** | Your Prowlarr address from Step 1, e.g. `http://192.168.1.10:9696` |
+| **Password** | Your Prowlarr API key from Step 2 |
+
+4. Click **Test Connection** (or **OK** then test). A success message means it
+   works. If it fails, re-check the address and the key.
+
+> The Username field is used for the address and the Password field for the key.
+> That is on purpose - Download Station only gives a plugin these two boxes, so
+> Prowl Station reuses them.
+
+### Step 6 - Search and download
+
+1. In Download Station, click **BT Search** on the left.
+2. Type what you are looking for and press Enter.
+3. Pick **Prowl Station** as the search engine if asked.
+4. Results come from your own Prowlarr indexers. Click one, then **Download**.
+
+That is the whole setup. You only do Steps 1-5 once.
+
+## Optional: search only certain indexers
+
+By default Prowl Station searches every indexer you have enabled in Prowlarr. To
+limit it to specific ones, add a space, a `|`, and the indexer ID numbers to the
+**Username** in Step 5:
 
 ```
 http://192.168.1.10:9696 | 4,5,19
 ```
 
-Find each indexer's ID in Prowlarr, or list them:
+To find the ID numbers, run this from any computer on your network (replace the
+address and `YOUR_KEY`):
 
 ```
 curl "http://192.168.1.10:9696/api/v1/indexer?apikey=YOUR_KEY"
 ```
-
-## Use
-
-Open **BT Search** in Download Station, type a query, and pick **Prowl Station**.
-Results stream in from your Prowlarr indexers. Select one to download.
 
 ## Build from source
 

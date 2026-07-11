@@ -1,0 +1,11 @@
+{
+    "name": "prowl_station",
+    "displayname": "Prowl Station",
+    "description": "Search your self-hosted Prowlarr indexers from Synology Download Station. In the account dialog, set the Prowlarr URL as the Username and the Prowlarr API key as the Password.",
+    "version": "1.0.0",
+    "site": "https://github.com/marinfrankovic/prowlarr-download-station",
+    "module": "search.php",
+    "type": "search",
+    "class": "SynoDLMSearchProwlStation",
+    "accountsupport": true
+}

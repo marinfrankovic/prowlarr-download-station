@@ -1,0 +1,5 @@
+# Build artifacts kept out of history by default.
+# The prebuilt .dlm is committed intentionally for easy download, so it is NOT ignored.
+*.log
+.DS_Store
+Thumbs.db

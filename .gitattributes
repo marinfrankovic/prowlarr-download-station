@@ -1,0 +1,6 @@
+# Keep shell scripts and PHP as LF so they run on Linux/Synology.
+*.sh   text eol=lf
+*.php  text eol=lf
+INFO   text eol=lf
+# The packaged plugin is a gzip tarball, treat as binary.
+*.dlm  binary
